@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= listing.title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+        .img-container {
+            height: 400px;
+            overflow: hidden;
+        }
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .listing-details {
+            padding: 20px;
+        }
+        .price {
+            font-size: 1.5rem;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .description {
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .info-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="img-container mb-4">
+                    <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+                </div>
+                
+                <div class="listing-details">
+                    <h1><%= listing.title %></h1>
+                    
+                    <p class="text-muted">
+                        <i class="bi bi-geo-alt"></i>
+                        <%= listing.location %>, <%= listing.country %>
+                    </p>
+
+                    <div class="price">
+                        $<%= listing.price %> per night
+                    </div>
+
+                    <div class="description">
+                        <h3>About this listing</h3>
+                        <p><%= listing.description %></p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Property Details</h4>
+                        <ul>
+                            <li><strong>Location:</strong> <%= listing.location %></li>
+                            <li><strong>Country:</strong> <%= listing.country %></li>
+                            <li><strong>Price:</strong> $<%= listing.price %> per night</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-box sticky-top">
+                    <h4>Booking Details</h4>
+                    <div class="mb-3">
+                        <p class="text-muted">Price per night</p>
+                        <p class="price">$<%= listing.price %></p>
+                    </div>
+                    <button class="btn btn-danger w-100 mb-2">Book Now</button>
+                    <button class="btn btn-outline-secondary w-100">Contact Host</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 mb-5">
+            <div class="col-md-12">
+                <a href="/listings" class="btn btn-secondary">Back to Listings</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP8v5p0GIrwxfVYOYOmccUCC0bMUDoNm8n9" crossorigin="anonymous"></script>
+</body>
+</html>
